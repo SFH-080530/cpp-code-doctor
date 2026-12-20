@@ -10,8 +10,9 @@
 - 真实实验完成：4 种方案 × 20 个案例 = **80 次真实 DeepSeek 调用**，编译/测试通过率均为 100%；自动修复实际触发 0 次（已用受控单元测试验证修复回路）。
 - 人工评分完成：20 个 v2_full 输出 × 5 个维度，均为 5 分；报告已如实标注单一评估者与天花板效应。
 - 课程设计报告初稿（23 页）见 `report/`（不随本仓库公开）。
-- 公网部署：选择 **Render 免费 Web Service + GitHub**；等待 GitHub Token 与 Render API Key 后由主代理完成部署。
-- 部署后请把公网地址填入 `.env` 的 `PUBLIC_BASE_URL`，并回填报告第 5 节。
+- 公网部署：**Render 免费 Web Service + GitHub** 已上线：<https://cpp-code-doctor.onrender.com>（部署日期 2026-12-20）。
+- Render 实例预置 20 条 v2_full 真实实验输出与作者评分；`/review` 可直接复核。新增运行写入容器内 SQLite，重新部署时可能重置为种子。
+- 仓库地址：<https://github.com/SFH-080530/cpp-code-doctor>。
 
 ## 功能一览
 

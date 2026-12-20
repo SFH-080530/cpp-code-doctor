@@ -1,6 +1,6 @@
 # 部署与公网访问说明
 
-> 当前状态（2026-12-20）：真实实验（80 次）与人工评分（20 条）已完成；报告初稿 23 页；公网部署选择 **Render 免费 Web Service + GitHub**，等待作者完成 GitHub/Render 账号授权后在 Render 上部署并验证 1 个月链接。
+> 当前状态（2026-12-20）：真实实验（80 次）与人工评分（20 条）已完成；报告初稿 23 页；**Render 免费 Web Service 已上线**：<https://cpp-code-doctor.onrender.com>（GitHub 仓库：<https://github.com/SFH-080530/cpp-code-doctor>）。链接需保持到 2027-01-20 之后。
 
 ## 1. 本地 Windows（已在本机验证）
 
@@ -52,7 +52,7 @@ python app/server.py
 
 > HTTP 402 Payment information is required to complete this request.
 
-即当前 workspace 需要先添加支付方式（即使选 Free）。这不是 API Key 或代码问题。处理方式：
+即当前 workspace 需要先添加支付方式（即使选 Free）。这不是 API Key 或代码问题。**作者随后在 Render 绑定支付方式后重试成功，服务已上线。** 处理方式：
 
 - **A. 在 Render Billing 添加支付方式**：Free 计划仍为 $0/月（Render 可能做 1 美元预授权验证），然后重跑 `python scripts/deploy_render.py --all`；
 - **B. 改用 Zeabur Free（无需绑卡）**：用 GitHub 登录 Zeabur，Settings → API Keys 创建 Key，填入 `deploy/secrets.env` 的 `ZEABUR_API_KEY`；项目中 `Dockerfile` 可直接用于 Zeabur 的 Docker 构建；

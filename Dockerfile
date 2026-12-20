@@ -13,6 +13,10 @@ RUN apt-get update \
 WORKDIR /app
 COPY app ./app
 COPY data ./data
+# Preseed the public /review page with the 20 real v2_full experiment outputs
+# and the author's 20 evaluations. New public runs are still persisted in the
+# container's SQLite during the instance lifetime.
+COPY data/seed/experiment_seed.db ./data/cpp_code_doctor.db
 
 RUN useradd --create-home --uid 10001 appuser \
     && mkdir -p /app/tmp /app/data/eval \
