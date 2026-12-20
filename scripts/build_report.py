@@ -42,6 +42,45 @@ DIM_CN = {
     "safety": "安全性",
 }
 
+PLATFORMS = {
+    "render": {
+        "name": "Render 免费 Web Service",
+        "url": "https://<service>.onrender.com",
+        "sleep": "Render 免费实例在约 15 分钟无访问后会休眠，再次访问时冷启动约 30–90 秒，但链接保持有效",
+        "quota": "免费额度为每月 750 实例小时，足够支撑一个 Web 服务",
+        "disk": "Render 免费实例的本地磁盘在重新部署/重建时可能重置，因此学习记录（SQLite）在公网演示中可能不持久，完整实验数据与人工评分保存在本地项目与报告附件中",
+        "env": "Render",
+        "source": "由 GitHub 仓库的 Dockerfile 构建",
+    },
+    "zeabur": {
+        "name": "Zeabur Free",
+        "url": "https://<service>.zeabur.app",
+        "sleep": "Zeabur 免费服务在一段时间无访问后会自动休眠，再次访问时唤醒并产生数秒冷启动延迟，但链接保持有效",
+        "quota": "Zeabur 免费计划无需绑定信用卡，适合个人探索与课程演示",
+        "disk": "Zeabur 免费服务的本地磁盘在重新部署/重建时可能重置，因此学习记录（SQLite）在公网演示中可能不持久，完整实验数据与人工评分保存在本地项目与报告附件中",
+        "env": "Zeabur",
+        "source": "由 GitHub 仓库的 Dockerfile 构建",
+    },
+    "back4app": {
+        "name": "Back4App Containers Free",
+        "url": "https://<app>.back4appcontainers.com",
+        "sleep": "Back4App 免费容器可能在无访问或重建时休眠/重启，链接保持有效",
+        "quota": "Back4App 免费容器提供 0.25 CPU / 256 MB / 600 活跃小时，无需信用卡，但运行 g++ 编译时资源较紧",
+        "disk": "Back4App 免费容器的本地磁盘在重新部署/重建时可能重置，因此学习记录（SQLite）在公网演示中可能不持久，完整实验数据与人工评分保存在本地项目与报告附件中",
+        "env": "Back4App",
+        "source": "由 GitHub 仓库的 Dockerfile 构建",
+    },
+    "server": {
+        "name": "国内轻量云服务器",
+        "url": "http://<服务器公网 IP>:8000",
+        "sleep": "服务器由作者保持运行，不依赖平台休眠机制",
+        "quota": "服务器需保持开机并放行 8000 端口；链接由服务器保持",
+        "disk": "SQLite 数据保存在服务器磁盘上，可持续保存",
+        "env": "服务器",
+        "source": "在服务器/本地构建 Docker 镜像",
+    },
+}
+
 
 def fmt_pct(x):
     return "—" if x is None else f"{x * 100:.1f}%"
@@ -111,12 +150,13 @@ def build(args) -> Path:
     cases = data["cases"]
     struct = data["struct"]
 
+    platform = PLATFORMS[args.platform]
     public_url = (args.public_url or "").strip()
-    url_display = public_url or "https://<service>.onrender.com"
+    url_display = public_url or platform["url"]
     deploy_note = (
-        f"本报告完成时的在线地址为 {public_url}（部署于 Render 免费 Web Service，由 GitHub 仓库的 Dockerfile 构建，详见第 5 节）。"
+        f"本报告完成时的在线地址为 {public_url}（部署于 {platform['name']}，{platform['source']}，详见第 5 节）。"
         if public_url
-        else "在线地址待部署完成后填写（计划部署于 Render 免费 Web Service + GitHub，由 Dockerfile 构建；链接需保持至少 1 个月可访问）。"
+        else f"在线地址待部署完成后填写（计划部署于 {platform['name']} + GitHub，{platform['source']}；链接需保持至少 1 个月可访问）。"
     )
 
     cover = {
@@ -597,8 +637,8 @@ def build(args) -> Path:
     # =====================================================================
     b.h1("五、在线体验与可访问链接")
     b.p(
-        "按课程设计指南要求，本报告单列一节提供可访问的应用链接{{1}}。项目部署在 Render 免费 Web Service 上，由 GitHub 公开仓库中的 Dockerfile 构建；"
-        "Render 通过 `PORT` 环境变量注入监听端口，DeepSeek Key 通过环境变量 Secret 注入，不写入代码仓库或前端。"
+        f"按课程设计指南要求，本报告单列一节提供可访问的应用链接{{{{1}}}}。项目部署在 {platform['name']} 上，{platform['source']}；"
+        f"{platform['env']} 通过 `PORT` 环境变量注入监听端口，DeepSeek Key 通过环境变量 Secret 注入，不写入代码仓库或前端。"
     )
     b.p(
         f"**在线地址：** {url_display}。{deploy_note} 该链接提供与第 3 节相同的完整功能：首页工作台、20 个案例、错题本、`/review` 人工评估页。"
@@ -608,15 +648,13 @@ def build(args) -> Path:
         "结果页可查看“修改对比、修复后代码、知识讲解、测试结果”，并可将运行加入错题本。人工评估页 `/review` 用于对本报告 4.6 节的 20 个最终输出进行复核。"
     )
     b.p(
-        "**公网链路验证**：在正式 Render 链接部署前，本文还通过临时公网隧道从外部访问了 `/api/health`，并完成了一次 `cpp-01` 的真实诊断（应用运行 run #90）："
+        f"**公网链路验证**：在正式 {platform['name']} 链接部署前，本文还通过临时公网隧道从外部访问了 `/api/health`，并完成了一次 `cpp-01` 的真实诊断（应用运行 run #90）："
         "修复后编译通过、3/3 测试通过、命中 5 条知识来源、自动修复 0 轮。这验证了“外网请求 → HTTP API → 编译/测试 + DeepSeek + 知识库”的链路；"
-        "临时隧道依赖本机进程，不作为最终 1 个月链接，最终链接以 Render 为准。"
+        f"临时隧道依赖本机进程，不作为最终 1 个月链接，最终链接以 {platform['name']} 为准。"
     )
     b.p(
-        "**链接有效性**：课程要求链接至少保持 1 个月。Render 免费实例在约 15 分钟无访问后会休眠，再次访问时冷启动约 30–90 秒，但链接保持有效；"
-        "免费额度为每月 750 实例小时，足够支撑一个 Web 服务。部署后应记录部署日期并设置到期检查；Render 免费实例的本地磁盘在重新部署/重建时可能重置，"
-        "因此学习记录（SQLite）在公网演示中可能不持久，完整实验数据与人工评分保存在本地项目与报告附件中。"
-        "为避免公开链接被滥用，服务已内置每 IP 每分钟限流与每日调用额度，API Key 仅保存在 Render 环境变量中，不写入前端或报告。"
+        f"**链接有效性**：课程要求链接至少保持 1 个月。{platform['sleep']}；{platform['quota']}。部署后应记录部署日期并设置到期检查；{platform['disk']}。"
+        f"为避免公开链接被滥用，服务已内置每 IP 每分钟限流与每日调用额度，API Key 仅保存在 {platform['env']} 环境变量中，不写入前端或报告。"
     )
 
     # =====================================================================
@@ -701,6 +739,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default=str(ROOT / "report" / "课程设计报告_草稿.docx"))
     parser.add_argument("--public-url", default="")
+    parser.add_argument("--platform", choices=sorted(PLATFORMS), default="render")
     args = parser.parse_args()
     path = build(args)
     print("Wrote", path)
