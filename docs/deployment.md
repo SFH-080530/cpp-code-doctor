@@ -46,6 +46,21 @@ python app/server.py
 
 若作者在 `deploy/secrets.env` 中提供 `RENDER_API_KEY`，主代理可通过 `https://api.render.com/v1/services` 创建服务；GitHub 仓库仍需先推送到 `main`。创建后设置环境变量、查询部署状态并验证链接。
 
+### 2.5 关于 Render 402 / 绑卡要求
+
+2026-12-20 实际调用 Render API 创建 Free Web Service 时返回：
+
+> HTTP 402 Payment information is required to complete this request.
+
+即当前 workspace 需要先添加支付方式（即使选 Free）。这不是 API Key 或代码问题。处理方式：
+
+- **A. 在 Render Billing 添加支付方式**：Free 计划仍为 $0/月（Render 可能做 1 美元预授权验证），然后重跑 `python scripts/deploy_render.py --all`；
+- **B. 改用 Zeabur Free（无需绑卡）**：用 GitHub 登录 Zeabur，Settings → API Keys 创建 Key，填入 `deploy/secrets.env` 的 `ZEABUR_API_KEY`；项目中 `Dockerfile` 可直接用于 Zeabur 的 Docker 构建；
+- **C. Back4App Containers Free**：无需绑卡，但仅 0.25 CPU / 256 MB，g++ 编译可能偏紧；
+- **D. 国内轻量服务器**：见第 3 节。
+
+GitHub 仓库已推送成功：https://github.com/SFH-080530/cpp-code-doctor 。
+
 ## 3. 备选：国内轻量云服务器（更稳定，约 ¥10–30/月）
 
 - 适合要求“不冷启动、长期稳定”的场景；Docker 部署脚本见 `deploy/deploy_server.sh` 与 `deploy/README.md`；
