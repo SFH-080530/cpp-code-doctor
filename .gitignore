@@ -16,4 +16,5 @@ deploy/id_ed25519
 deploy/id_ed25519.pub
 deploy/id_ed25519_public.txt
 deploy/*.tar.gz
+deploy/*.zip
 deploy/secrets.env
