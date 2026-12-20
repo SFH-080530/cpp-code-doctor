@@ -1,0 +1,716 @@
+[
+  {
+    "id": "cpp-01",
+    "title": "语句末尾缺少分号",
+    "category": "编译与语法",
+    "difficulty": "入门",
+    "description": "输入长方形的长和宽（均为整数），输出它的周长和面积，各占一行。",
+    "bug_type": "缺少分号",
+    "buggy_code": "#include <iostream>\n\nint main() {\n    int length, width;\n    std::cin >> length >> width;\n    int perimeter = 2 * (length + width)\n    int area = length * width;\n    std::cout << perimeter << \"\\n\";\n    std::cout << area << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint main() {\n    int length, width;\n    std::cin >> length >> width;\n    int perimeter = 2 * (length + width);\n    int area = length * width;\n    std::cout << perimeter << \"\\n\";\n    std::cout << area << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "长方形 3×5",
+        "stdin": "3 5\n",
+        "expected_stdout": "16\n15\n"
+      },
+      {
+        "name": "正方形 1×1",
+        "stdin": "1 1\n",
+        "expected_stdout": "4\n1\n"
+      },
+      {
+        "name": "长方形 10×2",
+        "stdin": "10 2\n",
+        "expected_stdout": "24\n20\n"
+      }
+    ],
+    "knowledge_doc": "13_compile_errors",
+    "focus_knowledge": [
+      "语句末尾分号",
+      "编译错误定位",
+      "语法检查"
+    ],
+    "hint": "先读编译器给出的第一条错误，回到报错行和前一行，检查语句是否完整结束。",
+    "source": "原创改编自课程第1章“程序结构与编译过程”及常见编译错误整理"
+  },
+  {
+    "id": "cpp-02",
+    "title": "变量名大小写不一致导致未声明",
+    "category": "编译与语法",
+    "difficulty": "入门",
+    "description": "输入三个整数，输出其中最大的一个。",
+    "bug_type": "未声明标识符（变量名拼写错误）",
+    "buggy_code": "#include <iostream>\n\nint main() {\n    int a, b, c;\n    std::cin >> a >> b >> c;\n    int m = a;\n    if (b > m) {\n        m = b;\n    }\n    if (c > m) {\n        m = c;\n    }\n    std::cout << M << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint main() {\n    int a, b, c;\n    std::cin >> a >> b >> c;\n    int m = a;\n    if (b > m) {\n        m = b;\n    }\n    if (c > m) {\n        m = c;\n    }\n    std::cout << m << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "中间值最大",
+        "stdin": "1 2 3\n",
+        "expected_stdout": "3\n"
+      },
+      {
+        "name": "第一个数最大",
+        "stdin": "9 2 5\n",
+        "expected_stdout": "9\n"
+      },
+      {
+        "name": "全为负数",
+        "stdin": "-1 -5 -3\n",
+        "expected_stdout": "-1\n"
+      }
+    ],
+    "knowledge_doc": "13_compile_errors",
+    "focus_knowledge": [
+      "标识符声明",
+      "大小写敏感",
+      "作用域"
+    ],
+    "hint": "关注编译器提示的未声明标识符，并与上面声明的变量名逐字符核对大小写。",
+    "source": "原创改编自课程第1章变量声明与第4章作用域内容"
+  },
+  {
+    "id": "cpp-03",
+    "title": "整数与字符串直接相加",
+    "category": "编译与语法",
+    "difficulty": "入门",
+    "description": "输入一个整数 n，输出一行形如“Result: n”的文本。",
+    "bug_type": "类型不匹配（int 与 std::string 相加）",
+    "buggy_code": "#include <iostream>\n#include <string>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::string prefix = \"Result: \";\n    std::string message = prefix + n;\n    std::cout << message << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n#include <string>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::string prefix = \"Result: \";\n    std::string message = prefix + std::to_string(n);\n    std::cout << message << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "正数",
+        "stdin": "42\n",
+        "expected_stdout": "Result: 42\n"
+      },
+      {
+        "name": "零",
+        "stdin": "0\n",
+        "expected_stdout": "Result: 0\n"
+      },
+      {
+        "name": "负数",
+        "stdin": "-7\n",
+        "expected_stdout": "Result: -7\n"
+      }
+    ],
+    "knowledge_doc": "13_compile_errors",
+    "focus_knowledge": [
+      "类型匹配",
+      "std::string 拼接",
+      "std::to_string"
+    ],
+    "hint": "检查 + 两侧的操作数类型：整型不会自动转换成字符串再拼接。",
+    "source": "原创改编自课程第2章数据类型与第5章 string 基础内容"
+  },
+  {
+    "id": "cpp-04",
+    "title": "默认参数在声明和定义中重复指定",
+    "category": "编译与语法",
+    "difficulty": "进阶",
+    "description": "函数 add 返回两个整数之和，其中第二个参数默认值为 10。输入整数 n，依次输出 add(n) 与 add(n, 5) 的结果，各占一行。",
+    "bug_type": "默认参数重复指定（声明与定义不一致）",
+    "buggy_code": "#include <iostream>\n\nint add(int a, int b = 10);\n\nint add(int a, int b = 10) {\n    return a + b;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cout << add(n) << \"\\n\";\n    std::cout << add(n, 5) << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint add(int a, int b = 10);\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cout << add(n) << \"\\n\";\n    std::cout << add(n, 5) << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "默认参数与显式参数",
+        "stdin": "7\n",
+        "expected_stdout": "17\n12\n"
+      },
+      {
+        "name": "边界 0",
+        "stdin": "0\n",
+        "expected_stdout": "10\n5\n"
+      },
+      {
+        "name": "负数输入",
+        "stdin": "-3\n",
+        "expected_stdout": "7\n2\n"
+      }
+    ],
+    "knowledge_doc": "05_functions",
+    "focus_knowledge": [
+      "函数声明与定义",
+      "默认参数",
+      "默认值只能指定一次"
+    ],
+    "hint": "默认参数只能指定一次：检查函数原型和函数定义是否都写了默认值。",
+    "source": "原创改编自课程第4章函数声明与默认参数练习"
+  },
+  {
+    "id": "cpp-05",
+    "title": "整数除法丢失小数",
+    "category": "数据类型与表达式",
+    "difficulty": "入门",
+    "description": "输入两个整数，输出它们的算术平均值，结果保留两位小数。",
+    "bug_type": "整数除法截断",
+    "buggy_code": "#include <iostream>\n#include <iomanip>\n\nint main() {\n    int a, b;\n    std::cin >> a >> b;\n    double average = (a + b) / 2;\n    std::cout << std::fixed << std::setprecision(2) << average << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n#include <iomanip>\n\nint main() {\n    int a, b;\n    std::cin >> a >> b;\n    double average = (a + b) / 2.0;\n    std::cout << std::fixed << std::setprecision(2) << average << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "奇数和 5 与 6",
+        "stdin": "5 6\n",
+        "expected_stdout": "5.50\n"
+      },
+      {
+        "name": "奇数和 7 与 10",
+        "stdin": "7 10\n",
+        "expected_stdout": "8.50\n"
+      },
+      {
+        "name": "含负数 -4 与 1",
+        "stdin": "-4 1\n",
+        "expected_stdout": "-1.50\n"
+      }
+    ],
+    "knowledge_doc": "02_types_operators",
+    "focus_knowledge": [
+      "整数除法",
+      "类型转换",
+      "浮点数格式化"
+    ],
+    "hint": "如果平均值总是整数，检查除法参与运算的两个操作数是否都是整型。",
+    "source": "原创改编自课程第2章整数除法与类型转换内容"
+  },
+  {
+    "id": "cpp-06",
+    "title": "if 条件中误用赋值运算符",
+    "category": "数据类型与表达式",
+    "difficulty": "入门",
+    "description": "输入一个整数，若它等于 1 则输出 one，否则输出 other。",
+    "bug_type": "= 与 == 混用",
+    "buggy_code": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    if (n = 1) {\n        std::cout << \"one\\n\";\n    } else {\n        std::cout << \"other\\n\";\n    }\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    if (n == 1) {\n        std::cout << \"one\\n\";\n    } else {\n        std::cout << \"other\\n\";\n    }\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "等于 1",
+        "stdin": "1\n",
+        "expected_stdout": "one\n"
+      },
+      {
+        "name": "等于 0",
+        "stdin": "0\n",
+        "expected_stdout": "other\n"
+      },
+      {
+        "name": "其他值",
+        "stdin": "5\n",
+        "expected_stdout": "other\n"
+      }
+    ],
+    "knowledge_doc": "02_types_operators",
+    "focus_knowledge": [
+      "赋值运算符",
+      "相等运算符",
+      "if 条件表达式"
+    ],
+    "hint": "在 if 的小括号里看到单个等号时，先问一句：这里是想赋值还是想比较？",
+    "source": "原创改编自课程第2章关系运算符与第3章 if 语句内容"
+  },
+  {
+    "id": "cpp-07",
+    "title": "缺少括号导致运算优先级错误",
+    "category": "数据类型与表达式",
+    "difficulty": "进阶",
+    "description": "输入商品单价 price、每件服务费 fee 和购买数量 count，总价按（单价 + 每件服务费）× 数量计算，输出总价。",
+    "bug_type": "运算符优先级错误（先乘后加）",
+    "buggy_code": "#include <iostream>\n\nint main() {\n    int price, fee, count;\n    std::cin >> price >> fee >> count;\n    int total = price + fee * count;\n    std::cout << total << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint main() {\n    int price, fee, count;\n    std::cin >> price >> fee >> count;\n    int total = (price + fee) * count;\n    std::cout << total << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "常规输入",
+        "stdin": "10 5 3\n",
+        "expected_stdout": "45\n"
+      },
+      {
+        "name": "服务费非零且数量为 4",
+        "stdin": "2 3 4\n",
+        "expected_stdout": "20\n"
+      },
+      {
+        "name": "服务费为 0",
+        "stdin": "7 0 5\n",
+        "expected_stdout": "35\n"
+      }
+    ],
+    "knowledge_doc": "02_types_operators",
+    "focus_knowledge": [
+      "运算符优先级",
+      "括号改变运算顺序",
+      "算术表达式"
+    ],
+    "hint": "把预期的计算顺序用括号明确写出来，再对照代码实际先算了哪一步。",
+    "source": "原创改编自课程第2章算术运算符优先级内容"
+  },
+  {
+    "id": "cpp-08",
+    "title": "循环边界差一漏掉最后一项",
+    "category": "流程控制",
+    "difficulty": "入门",
+    "description": "输入正整数 n，输出 1 到 n 的累加和。",
+    "bug_type": "循环边界差一（少加第 n 项）",
+    "buggy_code": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    int sum = 0;\n    for (int i = 1; i < n; ++i) {\n        sum += i;\n    }\n    std::cout << sum << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    int sum = 0;\n    for (int i = 1; i <= n; ++i) {\n        sum += i;\n    }\n    std::cout << sum << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "n=1 边界",
+        "stdin": "1\n",
+        "expected_stdout": "1\n"
+      },
+      {
+        "name": "n=10",
+        "stdin": "10\n",
+        "expected_stdout": "55\n"
+      },
+      {
+        "name": "n=100",
+        "stdin": "100\n",
+        "expected_stdout": "5050\n"
+      }
+    ],
+    "knowledge_doc": "04_control_flow",
+    "focus_knowledge": [
+      "for 循环边界",
+      "累加求和",
+      "差一错误"
+    ],
+    "hint": "用 n=1 和 n=2 手动跟踪循环，看看 i 最后一次取到多少。",
+    "source": "原创改编自课程第3章 for 循环边界练习"
+  },
+  {
+    "id": "cpp-09",
+    "title": "循环变量未更新导致死循环",
+    "category": "流程控制",
+    "difficulty": "入门",
+    "description": "输入一个非负整数，输出它的各位数字之和。",
+    "bug_type": "循环变量未更新（死循环）",
+    "buggy_code": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    int sum = 0;\n    while (n > 0) {\n        sum += n % 10;\n    }\n    std::cout << sum << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    int sum = 0;\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    std::cout << sum << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "n=0 直接输出 0",
+        "stdin": "0\n",
+        "expected_stdout": "0\n"
+      },
+      {
+        "name": "n=123",
+        "stdin": "123\n",
+        "expected_stdout": "6\n"
+      },
+      {
+        "name": "含 0 的多位数 9005",
+        "stdin": "9005\n",
+        "expected_stdout": "14\n"
+      }
+    ],
+    "knowledge_doc": "04_control_flow",
+    "focus_knowledge": [
+      "while 循环",
+      "循环变量更新",
+      "死循环排查",
+      "数字拆分"
+    ],
+    "hint": "对 123 手动执行一次循环体，观察 n 是否在每轮结束时变小。",
+    "source": "原创改编自课程第3章 while 循环与数字拆分练习"
+  },
+  {
+    "id": "cpp-10",
+    "title": "switch 分支缺少 break 导致穿透",
+    "category": "流程控制",
+    "difficulty": "进阶",
+    "description": "输入一个只含小写字母的单词，分别统计 a、e、i、o、u 的出现次数，按该顺序输出 5 个整数（以空格分隔）。",
+    "bug_type": "switch 分支缺少 break 导致穿透",
+    "buggy_code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string word;\n    std::cin >> word;\n    int a = 0, e = 0, i = 0, o = 0, u = 0;\n    for (char ch : word) {\n        switch (ch) {\n            case 'a':\n                ++a;\n            case 'e':\n                ++e;\n                break;\n            case 'i':\n                ++i;\n                break;\n            case 'o':\n                ++o;\n                break;\n            case 'u':\n                ++u;\n                break;\n            default:\n                break;\n        }\n    }\n    std::cout << a << \" \" << e << \" \" << i << \" \" << o << \" \" << u << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string word;\n    std::cin >> word;\n    int a = 0, e = 0, i = 0, o = 0, u = 0;\n    for (char ch : word) {\n        switch (ch) {\n            case 'a':\n                ++a;\n                break;\n            case 'e':\n                ++e;\n                break;\n            case 'i':\n                ++i;\n                break;\n            case 'o':\n                ++o;\n                break;\n            case 'u':\n                ++u;\n                break;\n            default:\n                break;\n        }\n    }\n    std::cout << a << \" \" << e << \" \" << i << \" \" << o << \" \" << u << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "apple",
+        "stdin": "apple\n",
+        "expected_stdout": "1 1 0 0 0\n"
+      },
+      {
+        "name": "banana",
+        "stdin": "banana\n",
+        "expected_stdout": "3 0 0 0 0\n"
+      },
+      {
+        "name": "无元音 rhythm",
+        "stdin": "rhythm\n",
+        "expected_stdout": "0 0 0 0 0\n"
+      }
+    ],
+    "knowledge_doc": "04_control_flow",
+    "focus_knowledge": [
+      "switch 语句",
+      "break 的作用",
+      "分支穿透",
+      "字符遍历"
+    ],
+    "hint": "输入 apple 观察 a 和 e 的计数，检查执行完 case 'a' 后是否继续进入了下一个分支。",
+    "source": "原创改编自课程第3章 switch 语句与第5章字符串遍历内容"
+  },
+  {
+    "id": "cpp-11",
+    "title": "值传递导致函数内修改无效",
+    "category": "函数与递归",
+    "difficulty": "入门",
+    "description": "输入一个整数 n，调用函数 addTen 将它加上 10，然后输出结果。",
+    "bug_type": "值传递导致形参修改不影响实参",
+    "buggy_code": "#include <iostream>\n\nvoid addTen(int x) {\n    x += 10;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    addTen(n);\n    std::cout << n << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nvoid addTen(int& x) {\n    x += 10;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    addTen(n);\n    std::cout << n << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "正数 5",
+        "stdin": "5\n",
+        "expected_stdout": "15\n"
+      },
+      {
+        "name": "零 0",
+        "stdin": "0\n",
+        "expected_stdout": "10\n"
+      },
+      {
+        "name": "负数 -20",
+        "stdin": "-20\n",
+        "expected_stdout": "-10\n"
+      }
+    ],
+    "knowledge_doc": "05_functions",
+    "focus_knowledge": [
+      "值传递",
+      "引用参数",
+      "形参与实参"
+    ],
+    "hint": "在 addTen 内部和调用之后分别输出 x 与 n，比较两个值。",
+    "source": "原创改编自课程第4章值传递与引用参数内容"
+  },
+  {
+    "id": "cpp-12",
+    "title": "递归终止条件过早返回",
+    "category": "函数与递归",
+    "difficulty": "进阶",
+    "description": "输入一个非负整数 n，用递归函数求它的各位数字之和（约定 0 的数字和为 0）。",
+    "bug_type": "递归终止条件错误（基准情形返回 0）",
+    "buggy_code": "#include <iostream>\n\nint sumDigits(int n) {\n    if (n < 10) {\n        return 0;\n    }\n    return n % 10 + sumDigits(n / 10);\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cout << sumDigits(n) << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint sumDigits(int n) {\n    if (n < 10) {\n        return n;\n    }\n    return n % 10 + sumDigits(n / 10);\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::cout << sumDigits(n) << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "n=0 边界",
+        "stdin": "0\n",
+        "expected_stdout": "0\n"
+      },
+      {
+        "name": "一位数 7",
+        "stdin": "7\n",
+        "expected_stdout": "7\n"
+      },
+      {
+        "name": "三位数 123",
+        "stdin": "123\n",
+        "expected_stdout": "6\n"
+      },
+      {
+        "name": "含 0 的多位数 9005",
+        "stdin": "9005\n",
+        "expected_stdout": "14\n"
+      }
+    ],
+    "knowledge_doc": "06_recursion",
+    "focus_knowledge": [
+      "递归终止条件",
+      "基准情形",
+      "递归调用",
+      "数字拆分"
+    ],
+    "hint": "取 n=7 手动展开递归，观察最底层返回的是 0 还是 7。",
+    "source": "原创改编自课程第4章递归终止条件与数字拆分练习"
+  },
+  {
+    "id": "cpp-13",
+    "title": "函数累加时误用赋值",
+    "category": "函数与递归",
+    "difficulty": "入门",
+    "description": "输入 n 个整数，调用函数求它们的和并输出。",
+    "bug_type": "函数累加逻辑错误（赋值代替累加）",
+    "buggy_code": "#include <iostream>\n\nint sumArray(const int arr[], int n) {\n    int sum = 0;\n    for (int i = 0; i < n; ++i) {\n        sum = arr[i];\n    }\n    return sum;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    int a[100];\n    for (int i = 0; i < n; ++i) {\n        std::cin >> a[i];\n    }\n    std::cout << sumArray(a, n) << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint sumArray(const int arr[], int n) {\n    int sum = 0;\n    for (int i = 0; i < n; ++i) {\n        sum += arr[i];\n    }\n    return sum;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    int a[100];\n    for (int i = 0; i < n; ++i) {\n        std::cin >> a[i];\n    }\n    std::cout << sumArray(a, n) << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "三个正数",
+        "stdin": "3\n1 2 3\n",
+        "expected_stdout": "6\n"
+      },
+      {
+        "name": "含负数",
+        "stdin": "4\n-1 5 2 4\n",
+        "expected_stdout": "10\n"
+      },
+      {
+        "name": "单元素",
+        "stdin": "1\n7\n",
+        "expected_stdout": "7\n"
+      }
+    ],
+    "knowledge_doc": "05_functions",
+    "focus_knowledge": [
+      "函数返回值",
+      "累加逻辑",
+      "数组作为函数参数"
+    ],
+    "hint": "用 1、2、3 三个数手动跟踪 sum 的变化，注意每一轮是覆盖还是累加。",
+    "source": "原创改编自课程第4章函数返回值与第5章数组作参数内容"
+  },
+  {
+    "id": "cpp-14",
+    "title": "数组循环从 1 开始漏掉首元素",
+    "category": "数组指针与内存",
+    "difficulty": "进阶",
+    "description": "输入 n 个整数，输出其中所有偶数的和（没有偶数时输出 0）。",
+    "bug_type": "数组下标起点错误（循环从 1 开始）",
+    "buggy_code": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    int a[100];\n    for (int i = 0; i < n; ++i) {\n        std::cin >> a[i];\n    }\n    int sum = 0;\n    for (int i = 1; i < n; ++i) {\n        if (a[i] % 2 == 0) {\n            sum += a[i];\n        }\n    }\n    std::cout << sum << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    int a[100];\n    for (int i = 0; i < n; ++i) {\n        std::cin >> a[i];\n    }\n    int sum = 0;\n    for (int i = 0; i < n; ++i) {\n        if (a[i] % 2 == 0) {\n            sum += a[i];\n        }\n    }\n    std::cout << sum << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "首元素为偶数",
+        "stdin": "5\n2 3 4 5 6\n",
+        "expected_stdout": "12\n"
+      },
+      {
+        "name": "首元素需计入",
+        "stdin": "4\n8 1 1 2\n",
+        "expected_stdout": "10\n"
+      },
+      {
+        "name": "单元素偶数",
+        "stdin": "1\n4\n",
+        "expected_stdout": "4\n"
+      }
+    ],
+    "knowledge_doc": "07_arrays_strings",
+    "focus_knowledge": [
+      "数组下标从 0 开始",
+      "数组遍历",
+      "循环起点"
+    ],
+    "hint": "输入只有一个偶数时，检查循环第一次访问的是 a[0] 还是 a[1]。",
+    "source": "原创改编自课程第5章数组下标与遍历内容"
+  },
+  {
+    "id": "cpp-15",
+    "title": "指针参数未解引用导致交换失败",
+    "category": "数组指针与内存",
+    "difficulty": "进阶",
+    "description": "输入两个整数，调用函数交换它们的值，然后输出交换后的两个数（以空格分隔）。",
+    "bug_type": "指针参数未解引用（只交换了局部指针副本）",
+    "buggy_code": "#include <iostream>\n\nvoid swapValues(int* a, int* b) {\n    int* temp = a;\n    a = b;\n    b = temp;\n}\n\nint main() {\n    int x, y;\n    std::cin >> x >> y;\n    swapValues(&x, &y);\n    std::cout << x << \" \" << y << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nvoid swapValues(int* a, int* b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main() {\n    int x, y;\n    std::cin >> x >> y;\n    swapValues(&x, &y);\n    std::cout << x << \" \" << y << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "交换 3 和 5",
+        "stdin": "3 5\n",
+        "expected_stdout": "5 3\n"
+      },
+      {
+        "name": "含负数",
+        "stdin": "-1 7\n",
+        "expected_stdout": "7 -1\n"
+      },
+      {
+        "name": "两数相同",
+        "stdin": "4 4\n",
+        "expected_stdout": "4 4\n"
+      }
+    ],
+    "knowledge_doc": "08_pointers_references",
+    "focus_knowledge": [
+      "指针解引用",
+      "地址传递",
+      "交换两个变量"
+    ],
+    "hint": "在 swapValues 中打印 *a 和 *b，确认操作的是指针指向的变量，而不是指针本身。",
+    "source": "原创改编自课程第5章指针参数与交换函数内容"
+  },
+  {
+    "id": "cpp-16",
+    "title": "未判空导致空指针解引用",
+    "category": "数组指针与内存",
+    "difficulty": "挑战",
+    "description": "输入整数 n 和 n 个整数，输出其中的最大值；当 n 为 0 时输出 0。",
+    "bug_type": "空指针解引用（未判空）",
+    "buggy_code": "#include <iostream>\n\nint* readArray(int n) {\n    if (n <= 0) {\n        return nullptr;\n    }\n    int* arr = new int[n];\n    for (int i = 0; i < n; ++i) {\n        std::cin >> arr[i];\n    }\n    return arr;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    int* arr = readArray(n);\n    int maxValue = arr[0];\n    for (int i = 1; i < n; ++i) {\n        if (arr[i] > maxValue) {\n            maxValue = arr[i];\n        }\n    }\n    std::cout << maxValue << \"\\n\";\n    delete[] arr;\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint* readArray(int n) {\n    if (n <= 0) {\n        return nullptr;\n    }\n    int* arr = new int[n];\n    for (int i = 0; i < n; ++i) {\n        std::cin >> arr[i];\n    }\n    return arr;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    int* arr = readArray(n);\n    if (arr == nullptr) {\n        std::cout << 0 << \"\\n\";\n        return 0;\n    }\n    int maxValue = arr[0];\n    for (int i = 1; i < n; ++i) {\n        if (arr[i] > maxValue) {\n            maxValue = arr[i];\n        }\n    }\n    std::cout << maxValue << \"\\n\";\n    delete[] arr;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "n=0 输出 0",
+        "stdin": "0\n",
+        "expected_stdout": "0\n"
+      },
+      {
+        "name": "常规 5 个数",
+        "stdin": "5\n3 9 2 7 4\n",
+        "expected_stdout": "9\n"
+      },
+      {
+        "name": "全为负数",
+        "stdin": "3\n-5 -2 -9\n",
+        "expected_stdout": "-2\n"
+      },
+      {
+        "name": "单元素",
+        "stdin": "1\n42\n",
+        "expected_stdout": "42\n"
+      }
+    ],
+    "knowledge_doc": "09_memory",
+    "focus_knowledge": [
+      "空指针",
+      "new/delete",
+      "动态数组",
+      "判空保护"
+    ],
+    "hint": "用输入 0 运行程序，检查 readArray 的返回值在解引用前是否做过判空。",
+    "source": "原创改编自课程第5章动态内存与空指针内容"
+  },
+  {
+    "id": "cpp-17",
+    "title": "结构体比较了错误成员",
+    "category": "结构体与位运算",
+    "difficulty": "入门",
+    "description": "输入 n 名选手的编号和成绩（均为整数），输出成绩最高者的编号和成绩；若最高分并列，输出最先出现者。",
+    "bug_type": "结构体成员比较错误（比较了编号而不是成绩）",
+    "buggy_code": "#include <iostream>\n\nstruct Player {\n    int id;\n    int score;\n};\n\nint main() {\n    int n;\n    std::cin >> n;\n    Player players[100];\n    for (int i = 0; i < n; ++i) {\n        std::cin >> players[i].id >> players[i].score;\n    }\n    int best = 0;\n    for (int i = 1; i < n; ++i) {\n        if (players[i].id > players[best].id) {\n            best = i;\n        }\n    }\n    std::cout << players[best].id << \" \" << players[best].score << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nstruct Player {\n    int id;\n    int score;\n};\n\nint main() {\n    int n;\n    std::cin >> n;\n    Player players[100];\n    for (int i = 0; i < n; ++i) {\n        std::cin >> players[i].id >> players[i].score;\n    }\n    int best = 0;\n    for (int i = 1; i < n; ++i) {\n        if (players[i].score > players[best].score) {\n            best = i;\n        }\n    }\n    std::cout << players[best].id << \" \" << players[best].score << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "成绩最高在中间",
+        "stdin": "3\n1 80\n2 95\n3 90\n",
+        "expected_stdout": "2 95\n"
+      },
+      {
+        "name": "编号顺序与成绩顺序不一致",
+        "stdin": "4\n10 60\n20 60\n30 75\n40 70\n",
+        "expected_stdout": "30 75\n"
+      },
+      {
+        "name": "高编号低分",
+        "stdin": "2\n5 10\n1 20\n",
+        "expected_stdout": "1 20\n"
+      }
+    ],
+    "knowledge_doc": "10_struct_bitwise",
+    "focus_knowledge": [
+      "结构体成员访问",
+      "结构体数组",
+      "按字段比较"
+    ],
+    "hint": "对照题目要求，确认比较表达式里使用的是成绩字段还是编号字段。",
+    "source": "原创改编自课程第6章结构体与结构体数组内容"
+  },
+  {
+    "id": "cpp-18",
+    "title": "位运算与关系运算优先级错误",
+    "category": "结构体与位运算",
+    "difficulty": "进阶",
+    "description": "输入一个非负整数，判断它是偶数还是奇数：偶数输出 even，奇数输出 odd。",
+    "bug_type": "位运算优先级错误（& 低于 ==）",
+    "buggy_code": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    if (n & 1 == 0) {\n        std::cout << \"even\\n\";\n    } else {\n        std::cout << \"odd\\n\";\n    }\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    if ((n & 1) == 0) {\n        std::cout << \"even\\n\";\n    } else {\n        std::cout << \"odd\\n\";\n    }\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "偶数 4",
+        "stdin": "4\n",
+        "expected_stdout": "even\n"
+      },
+      {
+        "name": "零是偶数",
+        "stdin": "0\n",
+        "expected_stdout": "even\n"
+      },
+      {
+        "name": "奇数 7",
+        "stdin": "7\n",
+        "expected_stdout": "odd\n"
+      }
+    ],
+    "knowledge_doc": "10_struct_bitwise",
+    "focus_knowledge": [
+      "位运算符",
+      "运算符优先级",
+      "奇偶判断"
+    ],
+    "hint": "把条件表达式按运算符优先级补全括号，再判断它实际比较的是什么。",
+    "source": "原创改编自课程第6章位运算与运算符优先级内容"
+  },
+  {
+    "id": "cpp-19",
+    "title": "vector::at 循环边界越界",
+    "category": "STL与字符串",
+    "difficulty": "进阶",
+    "description": "输入 n 个整数（n 可以为 0），输出它们的和。",
+    "bug_type": "vector::at 下标越界（循环条件用了 <=）",
+    "buggy_code": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> values[i];\n    }\n    int sum = 0;\n    for (int i = 0; i <= (int)values.size(); ++i) {\n        sum += values.at(i);\n    }\n    std::cout << sum << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n#include <vector>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> values[i];\n    }\n    int sum = 0;\n    for (int i = 0; i < (int)values.size(); ++i) {\n        sum += values.at(i);\n    }\n    std::cout << sum << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "三个数",
+        "stdin": "3\n1 2 3\n",
+        "expected_stdout": "6\n"
+      },
+      {
+        "name": "单元素",
+        "stdin": "1\n5\n",
+        "expected_stdout": "5\n"
+      },
+      {
+        "name": "空输入 n=0",
+        "stdin": "0\n",
+        "expected_stdout": "0\n"
+      }
+    ],
+    "knowledge_doc": "11_stl",
+    "focus_knowledge": [
+      "vector::at",
+      "下标越界与 out_of_range",
+      "size() 与循环边界"
+    ],
+    "hint": "出现 out_of_range 时，检查循环最后一次迭代中 i 与 size() 的关系。",
+    "source": "原创改编自课程拓展内容 STL vector 与 at() 越界检查"
+  },
+  {
+    "id": "cpp-20",
+    "title": "cin 后直接 getline 读到空串",
+    "category": "STL与字符串",
+    "difficulty": "进阶",
+    "description": "第一行输入整数 count，第二行输入一行可能含空格的文本；先输出 count，再原样输出该行文本，各占一行。",
+    "bug_type": "cin >> 后未忽略换行，getline 读到空串",
+    "buggy_code": "#include <iostream>\n#include <limits>\n#include <string>\n\nint main() {\n    int count;\n    std::cin >> count;\n    std::string line;\n    std::getline(std::cin, line);\n    std::cout << count << \"\\n\";\n    std::cout << line << \"\\n\";\n    return 0;\n}\n",
+    "reference_fix": "#include <iostream>\n#include <limits>\n#include <string>\n\nint main() {\n    int count;\n    std::cin >> count;\n    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\\n');\n    std::string line;\n    std::getline(std::cin, line);\n    std::cout << count << \"\\n\";\n    std::cout << line << \"\\n\";\n    return 0;\n}\n",
+    "tests": [
+      {
+        "name": "普通文本",
+        "stdin": "3\nhello world\n",
+        "expected_stdout": "3\nhello world\n"
+      },
+      {
+        "name": "含符号文本",
+        "stdin": "1\nC++ is fun\n",
+        "expected_stdout": "1\nC++ is fun\n"
+      },
+      {
+        "name": "前导空格保留",
+        "stdin": "2\n  code doctor\n",
+        "expected_stdout": "2\n  code doctor\n"
+      }
+    ],
+    "knowledge_doc": "03_io_format",
+    "focus_knowledge": [
+      "cin 与 getline 混用",
+      "输入缓冲区换行符",
+      "ignore"
+    ],
+    "hint": "在 getline 之前输出 line 的长度，确认 cin >> 留下的换行符是否被读走。",
+    "source": "原创改编自课程第2章输入输出与拓展 string getline 内容"
+  }
+]

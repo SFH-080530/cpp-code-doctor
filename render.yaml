@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: cpp-code-doctor
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_HOST
+        value: 0.0.0.0
+      - key: LLM_MOCK
+        value: "0"
+      - key: DEEPSEEK_MODEL
+        value: deepseek-chat
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DAILY_LLM_LIMIT
+        value: "120"
+      - key: REVIEW_PAGE_ENABLED
+        value: "1"

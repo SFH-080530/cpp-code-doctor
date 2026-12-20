@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="C++ 代码医生：基于 C++ 知识的代码修改和学习助手，提供真实编译验证、知识库检索与最小修改讲解。">
+  <meta name="theme-color" content="#0f1f1c">
+  <title>C++ 代码医生 · 诊断 · 修改 · 学习</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="page-glow page-glow-a" aria-hidden="true"></div>
+  <div class="page-glow page-glow-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" id="brand-link" aria-label="C++ 代码医生 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="2" y="2" width="44" height="44" rx="14" fill="#0f1f1c"/>
+            <path d="M19.5 12.5c-3.7 0-5.4 1.8-5.4 5.4v3.4c0 2-1 3.2-2.6 3.7 1.6.5 2.6 1.7 2.6 3.7v3.4c0 3.6 1.7 5.4 5.4 5.4" stroke="#f7f4ec" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M28.5 12.5c3.7 0 5.4 1.8 5.4 5.4v3.4c0 2 1 3.2 2.6 3.7-1.6.5-2.6 1.7-2.6 3.7v3.4c0 3.6-1.7 5.4-5.4 5.4" stroke="#f7f4ec" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 24h3.4l2.1-4.6 3.4 9.2 2-4.6H35" stroke="#5eead4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="35.5" cy="19" r="1.6" fill="#fbbf24"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">C++ 代码医生</span>
+          <span class="brand-sub">C++ CODE DOCTOR</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-btn is-active" data-tab="workbench" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9l2.5 2.5L8 14M13 14h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          诊断工作台
+        </button>
+        <button class="nav-btn" data-tab="cases" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Zm0 13a3 3 0 0 1 3-3h11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          案例库
+        </button>
+        <button class="nav-btn" data-tab="mistakes" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 14.7 10l6 .9-4.35 4.25 1.03 6L12 18.3l-5.38 2.85 1.03-6L3.3 10.9l6-.9L12 4.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          错题本
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="status-pill" id="status-pill" title="服务状态">
+          <span class="status-dot"></span>
+          <span id="status-text">连接中…</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ================= 工作台 ================= -->
+    <section class="tab-panel is-active" id="tab-workbench" data-panel="workbench">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> AI 编程助教 · 人工智能导论课程设计</div>
+          <h1>让每一处报错，<br><em>都变成一次学习。</em></h1>
+          <p class="hero-desc">粘贴 C++ 代码，获得<strong>真实编译与测试验证</strong>、<strong>最小必要修改</strong>和<strong>面向初学者的知识点讲解</strong>。不是“猜哪里错了”，而是先编译、再诊断、后验证。</p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="stat-num" id="stat-cases">—</span>
+              <span class="stat-label">个课程案例</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-num" id="stat-kb">—</span>
+              <span class="stat-label">篇 C++ 知识文档</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-num">真实</span>
+              <span class="stat-label">编译 / 测试闭环</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="rx-card">
+            <div class="rx-top">
+              <span class="rx-label"><span class="pulse"></span> 诊断记录</span>
+              <span class="rx-id">CASE / C++</span>
+            </div>
+            <div class="rx-code">
+              <div class="rx-line"><span class="rx-no">04</span><span class="rx-txt"><span class="tok-k">for</span> (<span class="tok-t">int</span> i = <span class="tok-n">0</span>; i &lt;= n; ++i)</span></div>
+              <div class="rx-line bad"><span class="rx-no">04</span><span class="rx-txt"><span class="rx-remove">−</span> i &lt;= n</span><span class="rx-tag">越界</span></div>
+              <div class="rx-line good"><span class="rx-no">04</span><span class="rx-txt"><span class="rx-add">+</span> i &lt; n</span><span class="rx-tag">修复</span></div>
+              <div class="rx-line"><span class="rx-no">05</span><span class="rx-txt">    sum += a[i];</span></div>
+            </div>
+            <div class="rx-foot">
+              <span class="rx-check">✓ 编译通过</span>
+              <span class="rx-check">✓ 3/3 测试通过</span>
+              <span class="rx-meta">最小修改 1 行</span>
+            </div>
+          </div>
+          <div class="hero-stamp">
+            <span class="stamp-ring">Rx</span>
+            <span>先验证，再下结论</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="workbench" aria-label="诊断工作台">
+        <article class="panel input-panel">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <span class="step-index">01</span>
+              <div>
+                <h2>输入代码</h2>
+                <p class="panel-sub">从案例库载入，或直接粘贴自己的 C++ 代码</p>
+              </div>
+            </div>
+            <span class="soft-tag">C++17 · 真实编译</span>
+          </div>
+
+          <div class="case-picker-row">
+            <label class="field-label" for="case-select">选择案例</label>
+            <div class="case-picker">
+              <select id="case-select" aria-label="选择案例">
+                <option value="">自由代码（不选案例）</option>
+              </select>
+              <button class="btn ghost small" id="load-case-btn" type="button">载入案例</button>
+              <button class="btn ghost small" id="random-case-btn" type="button" title="随机载入一个案例">换一题</button>
+            </div>
+          </div>
+
+          <div class="editor-shell">
+            <div class="editor-bar">
+              <div class="editor-file"><span class="file-dot"></span><span id="editor-file">main.cpp</span></div>
+              <div class="editor-bar-right">
+                <span class="editor-mode" id="editor-case-label">示例案例</span>
+                <span class="editor-lang">C++17</span>
+              </div>
+            </div>
+            <div class="editor-body">
+              <pre class="editor-gutter" id="editor-gutter" aria-hidden="true">1</pre>
+              <textarea id="code-input" class="code-input" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="// 在这里粘贴你的 C++ 代码...&#10;// 例如：&#10;// #include <iostream>&#10;// int main() { ... }" aria-label="C++ 代码输入"></textarea>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span class="field-label">场景 / 题目要求 <em>可选</em></span>
+              <textarea id="description-input" rows="2" maxlength="600" placeholder="例如：读入 n 个整数，输出它们的和。"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">报错信息 <em>可选</em></span>
+              <textarea id="error-input" rows="2" maxlength="1200" placeholder="如果已经编译过，可粘贴报错信息；不填也可以，系统会自己编译。"></textarea>
+            </label>
+          </div>
+
+          <div class="input-actions">
+            <button class="btn primary" id="analyze-btn" type="button">
+              <span class="btn-label">开始诊断</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn ghost" id="clear-btn" type="button">清空</button>
+            <span class="safe-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 2.9 7.7 7 9 4.1-1.3 7-4.6 7-9V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9.2 12 1.9 1.9 3.7-3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>代码在临时目录编译运行，带超时与高危 API 拦截</span>
+          </div>
+        </article>
+
+        <article class="panel result-panel" id="result-panel">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <span class="step-index">02</span>
+              <div>
+                <h2>诊断结果</h2>
+                <p class="panel-sub">编译证据 · 最小修改 · 知识讲解</p>
+              </div>
+            </div>
+            <span class="soft-tag" id="result-tag">等待输入</span>
+          </div>
+
+          <div id="result-body">
+            <div class="empty-state">
+              <div class="empty-illustration" aria-hidden="true">
+                <svg viewBox="0 0 220 150" fill="none">
+                  <rect x="30" y="24" width="140" height="96" rx="16" fill="#fffdf8" stroke="#d7d2c4" stroke-width="1.5"/>
+                  <rect x="44" y="38" width="74" height="8" rx="4" fill="#e7e2d5"/>
+                  <rect x="44" y="54" width="108" height="7" rx="3.5" fill="#eeeae0"/>
+                  <rect x="44" y="68" width="90" height="7" rx="3.5" fill="#eeeae0"/>
+                  <rect x="44" y="86" width="54" height="18" rx="9" fill="#d9f2ed"/>
+                  <path d="M168 96c9-4 17-11 22-21" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
+                  <circle cx="184" cy="84" r="16" fill="#0f1f1c"/>
+                  <path d="M178 84h12M184 78v12" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="76" cy="125" r="4" fill="#fbbf24"/>
+                  <circle cx="90" cy="131" r="2.5" fill="#0f766e" opacity=".55"/>
+                </svg>
+              </div>
+              <h3>等待第一份代码</h3>
+              <p>载入一个案例，或粘贴自己的代码后点击“开始诊断”。<br>系统会先编译、运行测试，再让 DeepSeek 结合知识库给出诊断。</p>
+              <div class="empty-steps">
+                <span><b>1</b> 编译原始代码</span>
+                <span><b>2</b> 检索知识库</span>
+                <span><b>3</b> 诊断与修改</span>
+                <span><b>4</b> 验证修复结果</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <!-- ================= 案例库 ================= -->
+    <section class="tab-panel" id="tab-cases" data-panel="cases">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> CASE LIBRARY</div>
+          <h2 class="page-title">20 个 C++ 缺陷案例</h2>
+          <p class="page-desc">覆盖编译错误、逻辑错误、指针与内存、结构体位运算、STL 等七类问题。点击“载入诊断”即可在工作台中开始。</p>
+        </div>
+        <div class="page-head-side">
+          <div class="mini-stat"><span id="case-count-inline">20</span><small>个案例</small></div>
+          <div class="mini-stat"><span>7</span><small>类缺陷</small></div>
+        </div>
+      </div>
+      <div class="filter-row" id="case-filters" role="group" aria-label="按类别筛选案例"></div>
+      <div class="case-grid" id="case-grid">
+        <div class="loading-block">正在载入案例库…</div>
+      </div>
+    </section>
+
+    <!-- ================= 错题本 ================= -->
+    <section class="tab-panel" id="tab-mistakes" data-panel="mistakes">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> MISTAKE BOOK</div>
+          <h2 class="page-title">学习记录与错题本</h2>
+          <p class="page-desc">每次真实诊断都会保存在 SQLite 中。把容易出错的案例加入错题本，方便复习时重新诊断。</p>
+        </div>
+        <div class="page-head-side">
+          <button class="btn ghost small" id="refresh-runs-btn" type="button">刷新记录</button>
+        </div>
+      </div>
+      <div class="filter-row" id="run-filters" role="group" aria-label="筛选记录">
+        <button class="filter-chip is-active" data-run-filter="all" type="button">全部记录</button>
+        <button class="filter-chip" data-run-filter="starred" type="button">已收藏</button>
+        <button class="filter-chip" data-run-filter="failed" type="button">未完全通过</button>
+      </div>
+      <div class="run-list" id="run-list">
+        <div class="loading-block">正在载入学习记录…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-mark">Rx</span>
+        <div>
+          <strong>C++ 代码医生</strong>
+          <span>基于 C++ 知识的代码修改和学习助手</span>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>DeepSeek 大模型</span>
+        <span>BM25 知识库检索</span>
+        <span>真实编译 · 自动测试</span>
+        <span>SQLite 学习记录</span>
+      </div>
+      <div class="footer-links">
+        <a href="/review" id="review-link">人工评估入口</a>
+        <span>人工智能导论课程设计</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

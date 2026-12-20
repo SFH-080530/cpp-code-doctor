@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "count": 15,
+  "documents": [
+    {
+      "id": "01",
+      "file": "01_program_basics.md",
+      "title": "程序结构与编译过程",
+      "tags": [
+        "程序结构",
+        "编译过程",
+        "预处理",
+        "链接",
+        "main函数",
+        "头文件",
+        "命名空间",
+        "编译错误"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "02",
+      "file": "02_types_operators.md",
+      "title": "数据类型与运算符",
+      "tags": [
+        "基本类型",
+        "变量",
+        "类型转换",
+        "整数除法",
+        "关系运算符",
+        "逻辑运算符",
+        "优先级",
+        "未初始化"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "03",
+      "file": "03_io_format.md",
+      "title": "输入输出与格式化",
+      "tags": [
+        "cin",
+        "cout",
+        "getline",
+        "换行符",
+        "输入失败",
+        "setprecision",
+        "iomanip",
+        "格式化输出"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "04",
+      "file": "04_control_flow.md",
+      "title": "流程控制",
+      "tags": [
+        "if-else",
+        "switch",
+        "for循环",
+        "while循环",
+        "do-while",
+        "break",
+        "continue",
+        "循环边界",
+        "死循环"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "05",
+      "file": "05_functions.md",
+      "title": "函数基础",
+      "tags": [
+        "函数声明",
+        "函数定义",
+        "参数传递",
+        "引用参数",
+        "返回值",
+        "默认参数",
+        "函数重载",
+        "作用域",
+        "static局部变量"
+      ],
+      "sections": 6
+    },
+    {
+      "id": "06",
+      "file": "06_recursion.md",
+      "title": "递归",
+      "tags": [
+        "递归",
+        "终止条件",
+        "调用栈",
+        "阶乘",
+        "斐波那契",
+        "数字和",
+        "最大公约数",
+        "栈溢出"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "07",
+      "file": "07_arrays_strings.md",
+      "title": "数组与字符串",
+      "tags": [
+        "数组",
+        "二维数组",
+        "下标越界",
+        "C风格字符串",
+        "std::string",
+        "遍历",
+        "字符数组",
+        "strcmp"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "08",
+      "file": "08_pointers_references.md",
+      "title": "指针与引用",
+      "tags": [
+        "指针",
+        "引用",
+        "nullptr",
+        "解引用",
+        "指针参数",
+        "引用参数",
+        "交换",
+        "数组与指针"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "09",
+      "file": "09_memory.md",
+      "title": "动态内存",
+      "tags": [
+        "动态内存",
+        "new",
+        "delete",
+        "new[]",
+        "delete[]",
+        "内存泄漏",
+        "悬空指针",
+        "空指针",
+        "vector",
+        "RAII"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "10",
+      "file": "10_struct_bitwise.md",
+      "title": "结构体与位运算",
+      "tags": [
+        "结构体",
+        "成员访问",
+        "结构体数组",
+        "位运算",
+        "运算符优先级",
+        "按位与",
+        "逻辑与",
+        "偶数判断"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "11",
+      "file": "11_stl.md",
+      "title": "STL 容器与算法",
+      "tags": [
+        "vector",
+        "string",
+        "map",
+        "sort",
+        "迭代器",
+        "at",
+        "out_of_range",
+        "算法",
+        "容器边界"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "12",
+      "file": "12_classes.md",
+      "title": "类与对象基础",
+      "tags": [
+        "类",
+        "对象",
+        "构造函数",
+        "析构函数",
+        "封装",
+        "const成员函数",
+        "拷贝构造",
+        "深拷贝"
+      ],
+      "sections": 6
+    },
+    {
+      "id": "13",
+      "file": "13_compile_errors.md",
+      "title": "常见编译错误速查",
+      "tags": [
+        "编译错误",
+        "缺分号",
+        "未声明标识符",
+        "类型不匹配",
+        "无匹配函数",
+        "重复定义",
+        "括号不匹配",
+        "中文标点"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "14",
+      "file": "14_runtime_debug.md",
+      "title": "常见运行时错误与调试",
+      "tags": [
+        "运行时错误",
+        "段错误",
+        "out_of_range",
+        "死循环",
+        "调试",
+        "边界测试",
+        "未初始化",
+        "整数除法"
+      ],
+      "sections": 5
+    },
+    {
+      "id": "15",
+      "file": "15_minimal_fix.md",
+      "title": "代码修改与讲解原则",
+      "tags": [
+        "最小修改",
+        "编译测试",
+        "解释因果",
+        "同类练习",
+        "代码修改",
+        "讲解方法",
+        "回归测试"
+      ],
+      "sections": 5
+    }
+  ]
+}
