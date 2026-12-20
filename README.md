@@ -4,6 +4,15 @@
 
 一个可访问的 Web 应用：粘贴 C++ 代码，系统先做**真实编译与测试**，再让 **DeepSeek** 结合 **C++ 课程知识库**进行诊断，给出**最小修改**、**知识点讲解**和**同类练习**，并把每次学习记录存入 SQLite。
 
+## 当前状态（2026-12-20）
+
+- 20 个 C++ 案例 / 62 个自动测试已通过验证；15 篇知识库文档 / 77 个分块。
+- 真实实验完成：4 种方案 × 20 个案例 = **80 次真实 DeepSeek 调用**，编译/测试通过率均为 100%；自动修复实际触发 0 次（已用受控单元测试验证修复回路）。
+- 人工评分完成：20 个 v2_full 输出 × 5 个维度，均为 5 分；报告已如实标注单一评估者与天花板效应。
+- 课程设计报告初稿（23 页）见 `report/`（不随本仓库公开）。
+- 公网部署：选择 **Render 免费 Web Service + GitHub**；等待 GitHub Token 与 Render API Key 后由主代理完成部署。
+- 部署后请把公网地址填入 `.env` 的 `PUBLIC_BASE_URL`，并回填报告第 5 节。
+
 ## 功能一览
 
 - **真实编译与测试**：Windows 使用 MSVC，Linux/容器使用 g++；在临时目录编译运行，带超时、输出截断、高危 API 拦截。
@@ -37,8 +46,12 @@ python app/server.py
 
 ```powershell
 docker build -t cpp-code-doctor .
-docker run -p 8000:8000 --env-file .env cpp-code-doctor
+docker run -p 8000:8000 --env-file .env -e APP_HOST=0.0.0.0 cpp-code-doctor
 ```
+
+### Render 免费部署（已选择）
+
+项目包含 `Dockerfile` 与 `render.yaml`。将仓库推到 GitHub 后，在 Render 创建 Web Service（Docker，Free），设置 `DEEPSEEK_API_KEY` 等环境变量即可。Render 免费实例 15 分钟无访问会休眠，冷启动约 30–90 秒；链接保持有效，SQLite 在重新部署时可能重置。
 
 > 如果只是看界面，不调用真实模型，可临时设置 `LLM_MOCK=1`。**正式实验和报告数据必须关闭 mock。**
 
