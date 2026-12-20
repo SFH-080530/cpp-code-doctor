@@ -154,7 +154,7 @@ def build(args) -> Path:
     public_url = (args.public_url or "").strip()
     url_display = public_url or platform["url"]
     deploy_note = (
-        f"本报告完成时的在线地址为 {public_url}（部署于 {platform['name']}，{platform['source']}，详见第 5 节）。"
+        f"部署于 {platform['name']}，{platform['source']}，详见第 5 节。"
         if public_url
         else f"在线地址待部署完成后填写（计划部署于 {platform['name']} + GitHub，{platform['source']}；链接需保持至少 1 个月可访问）。"
     )
@@ -645,6 +645,7 @@ def build(args) -> Path:
         f"**在线地址：** {url_display}。{deploy_note} 部署日期为 2026-12-20，要求链接至少保持到 2027-01-20。"
         "该链接提供与第 3 节相同的完整功能：首页工作台、20 个案例、错题本、`/review` 人工评估页；"
         "Render 实例预置了 20 条 v2_full 实验输出与作者评分，`/review` 打开即可看到 20/20 已完成。"
+        "项目源码仓库为 https://github.com/SFH-080530/cpp-code-doctor （报告、完整本地实验库与 API Key 不进入仓库；仓库仅含 20 条 v2_full 的演示种子库）。"
     )
     b.p(
         "**访问方式**：打开链接后，可在“选择案例”中载入 cpp-01 等案例，点击“开始诊断”；首次诊断会触发一次真实编译、知识检索和 DeepSeek 请求，通常需要数秒。"
@@ -717,7 +718,6 @@ def build(args) -> Path:
     # =====================================================================
     # 参考文献
     # =====================================================================
-    b.page_break()
     b.references(
         [
             "人工智能导论课程设计（大作业）指南[Z]. 华南理工大学, 2026年12月.",

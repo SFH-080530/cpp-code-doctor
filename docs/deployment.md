@@ -1,6 +1,6 @@
 # 部署与公网访问说明
 
-> 当前状态（2026-12-20）：真实实验（80 次）与人工评分（20 条）已完成；报告初稿 23 页；**Render 免费 Web Service 已上线**：<https://cpp-code-doctor.onrender.com>（GitHub 仓库：<https://github.com/SFH-080530/cpp-code-doctor>）。链接需保持到 2027-01-20 之后。
+> 当前状态（2026-12-20）：真实实验（80 次）与人工评分（20 条）已完成；报告 23 页；**Render 免费 Web Service 已上线**：<https://cpp-code-doctor.onrender.com>（GitHub 仓库：<https://github.com/SFH-080530/cpp-code-doctor>）。链接需保持到 2027-01-20 之后。Render 实例预置 20 条 v2_full 输出与作者评分，`/review` 可直接复核。
 
 ## 1. 本地 Windows（已在本机验证）
 

@@ -183,12 +183,14 @@ def wait_deploy(token: str, service_id: str, deploy_id: str | None, url: str) ->
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--push-only", action="store_true")
+    ap.add_argument("--service-only", action="store_true")
     ap.add_argument("--all", action="store_true")
     args = ap.parse_args()
     secrets = read_env(SECRETS)
     if not secrets.get("GITHUB_TOKEN"):
         raise SystemExit("deploy/secrets.env 缺少 GITHUB_TOKEN")
-    push_github(secrets)
+    if not args.service_only:
+        push_github(secrets)
     if args.push_only:
         return
     render_key = secrets.get("RENDER_API_KEY", "")
