@@ -1,6 +1,10 @@
 # 部署与公网访问说明
 
-> 当前状态（2026-12-20）：真实实验（80 次）与人工评分（20 条）已完成；报告 23 页；**Render 免费 Web Service 已上线**：<https://cpp-code-doctor.onrender.com>（GitHub 仓库：<https://github.com/SFH-080530/cpp-code-doctor>）。链接需保持到 2027-01-20 之后。Render 实例预置 20 条 v2_full 输出与作者评分，`/review` 可直接复核。
+> 当前状态（2026-12-21）：真实实验（80 次）与人工评分（20 条）已完成；报告 25 页；**Render 免费 Web Service 已上线并切换为只读演示**：<https://cpp-code-doctor.onrender.com>（GitHub 仓库：<https://github.com/SFH-080530/cpp-code-doctor>）。链接需保持到 2027-01-20 之后。
+>
+> **安全加固（2026-12-21）**：原公开执行版把访客 C++ 程序与 Web 服务放在同一容器，真实 DeepSeek Key 通过环境变量注入；即使静态扫描拦截系统/网络调用，访客程序仍可能读取进程环境变量并输出，存在密钥暴露风险。已执行：暂停 Render 服务 → 从 Render 环境移除 DeepSeek Key → 部署 `READ_ONLY_MODE=1`（`/api/analyze`、`/api/evaluate`、star 等全部 403）→ 恢复只读服务；编译子进程额外剥离含 KEY/TOKEN/SECRET/PASSWORD/CREDENTIAL 的环境变量。**旧 DeepSeek Key 必须在 DeepSeek 平台轮换**；恢复任何公开代码执行前，必须将编译运行迁移到独立沙箱/容器且不注入真实 Key。
+>
+> Render 实例预置 20 条 v2_full 输出与作者评分，`/review` 可只读复核。应用访问日志显示 2026-12-20 06:18 UTC 至 2026-12-21 12:02 UTC 有 8 次成功的 `POST /api/analyze`（至少 3 次为部署验证请求，其余来源无法确认；Render 不提供客户端 IP/请求体日志）。请立即轮换旧 Key，并以 DeepSeek 平台用量/账单为准。
 
 ## 1. 本地 Windows（已在本机验证）
 

@@ -9,11 +9,12 @@
 - 20 个 C++ 案例 / 62 个自动测试已通过验证；15 篇知识库文档 / 77 个分块。
 - 真实实验完成：4 种方案 × 20 个案例 = **80 次真实 DeepSeek 调用**，编译/测试通过率均为 100%；自动修复实际触发 0 次（已用受控单元测试验证修复回路）。
 - 人工评分完成：20 个 v2_full 输出 × 5 个维度，均为 5 分；报告已如实标注单一评估者与天花板效应。
-- 课程设计报告（23 页）见 `report/`（不随本仓库公开）。
+- 课程设计报告（25 页）见 `report/`（不随本仓库公开）。
 - 仓库包含 `data/seed/experiment_seed.db`（仅 20 条 v2_full 真实输出与作者评分，用于公网 `/review` 演示）；完整 80 次实验库、报告与 API Key 不入库。
 - 公网部署：**Render 免费 Web Service + GitHub** 已上线：<https://cpp-code-doctor.onrender.com>（部署日期 2026-12-20）。
-- Render 实例预置 20 条 v2_full 真实实验输出与作者评分；`/review` 可直接复核。新增运行写入容器内 SQLite，重新部署时可能重置为种子。
+- **公开实例当前为只读演示**：关闭 `/api/analyze` 与所有写接口，Render 端不保存 DeepSeek API Key；保留 20 个案例、20 条 v2_full 真实实验输出和作者评分，`/review` 可只读复核。
 - 仓库地址：<https://github.com/SFH-080530/cpp-code-doctor>。
+- **安全说明（2026-12-21）**：原公开执行版把访客 C++ 程序与 Web 服务放在同一容器并注入真实 DeepSeek Key，存在经进程环境变量读取密钥的风险；已暂停服务、移除 Render 端 Key、部署只读版并剥离编译子进程敏感环境变量。建议立即轮换旧 DeepSeek Key；恢复公开执行前必须迁移到独立沙箱/容器。详见 `docs/deployment.md`。
 
 ## 功能一览
 
