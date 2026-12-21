@@ -44,6 +44,10 @@
   </header>
 
   <main class="review-shell">
+    <div class="readonly-banner" id="readonly-banner" hidden>
+      <strong>只读演示</strong>
+      <span>线上评分保存已关闭。你可以查看 20 条真实实验输出与作者评分；评分修改仅在本地/受控环境开启。</span>
+    </div>
     <div class="review-head">
       <div class="eyebrow"><span class="eyebrow-line"></span> HUMAN EVALUATION</div>
       <h1>人工评估：最终方案输出</h1>
@@ -52,7 +56,7 @@
 
     <div class="review-note">
       <strong>评分维度：</strong>修改正确性（编译/测试是否通过、修复是否正确）、修改最小性（是否只改必要部分）、讲解准确性（原因和知识点是否准确）、学习价值（是否讲清楚、是否有练习）、安全性（是否给出危险或不合理的建议）。<br>
-      <strong>说明：</strong>本页数据写入本地 SQLite；报告会如实写明“人工评估由作者本人完成”，并说明单一评估者的局限。
+      <strong>说明：</strong>本页评分在本地/受控环境写入 SQLite；公网演示为只读。报告会如实写明“人工评估由作者本人完成”，并说明单一评估者的局限。
     </div>
 
     <div class="review-progress" aria-live="polite">

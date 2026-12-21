@@ -206,6 +206,8 @@ class Handler(BaseHTTPRequestHandler):
                     "counts": db.stats(),
                     "daily": {"used": db.app_runs_last_24h(), "limit": config.DAILY_LLM_LIMIT},
                     "review_enabled": config.REVIEW_PAGE_ENABLED,
+                    "read_only": config.READ_ONLY_MODE,
+                    "execution_enabled": not config.READ_ONLY_MODE,
                 }
             )
             return
@@ -308,6 +310,17 @@ class Handler(BaseHTTPRequestHandler):
             return
         except ValueError as exc:
             self._send_error_json(str(exc), status=400)
+            return
+
+        if config.READ_ONLY_MODE:
+            # Public deployment hardening: never execute visitor code or write
+            # to SQLite from the public demo.  Read-only views (cases, runs,
+            # review) remain available over GET.
+            self._send_error_json(
+                "当前为只读演示：线上代码执行与写入已关闭。",
+                status=403,
+                extra={"read_only": True},
+            )
             return
 
         if path == "/api/analyze":
@@ -449,6 +462,8 @@ def run_server(host: str | None = None, port: int | None = None) -> None:
     info = toolchain_info()
     logger.info("Knowledge base: %s docs / %s chunks", counts["kb_docs"], counts["kb_chunks"])
     logger.info("Cases: %s | Compiler: %s", counts["cases"], info)
+    if config.READ_ONLY_MODE:
+        logger.warning("READ_ONLY_MODE=1: 只读演示已开启；/api/analyze 与所有写接口返回 403。")
     if config.LLM_MOCK:
         logger.warning("LLM_MOCK=1: 演示模式已开启，不会调用 DeepSeek，也不会产生真实实验数据。")
     elif not config.DEEPSEEK_API_KEY:

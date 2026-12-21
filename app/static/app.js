@@ -39,6 +39,7 @@
     emptyResultHTML: "",
     toastTimer: null,
     draftTimer: null,
+    readOnly: false,
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -73,6 +74,7 @@
     dom.caseCountInline = $("#case-count-inline");
     dom.toast = $("#toast");
     dom.reviewLink = $("#review-link");
+    dom.readonlyBanner = $("#readonly-banner");
   }
 
   function el(tag, className, text) {
@@ -130,10 +132,24 @@
     try {
       const data = await api("/api/health");
       state.health = data;
+      state.readOnly = !!data.read_only;
+      document.body.classList.toggle("is-readonly", state.readOnly);
+      if (dom.readonlyBanner) dom.readonlyBanner.hidden = !state.readOnly;
+      if (state.readOnly) {
+        if (dom.codeInput) dom.codeInput.readOnly = true;
+        if (dom.descInput) dom.descInput.readOnly = true;
+        if (dom.errorInput) dom.errorInput.readOnly = true;
+        if (dom.analyzeBtn) dom.analyzeBtn.disabled = true;
+        if (dom.analyzeLabel) dom.analyzeLabel.textContent = "只读演示";
+      }
       const llm = data.llm || {};
       if (!dom.healthPill) return;
       dom.healthPill.classList.remove("is-ready", "is-warn", "is-down");
-      if (llm.mock) {
+      if (data.read_only) {
+        dom.healthPill.classList.add("is-warn");
+        dom.healthText.textContent = "只读演示";
+        dom.healthPill.title = "公网只读模式：代码执行与写入已关闭，可查看案例、实验输出与评分";
+      } else if (llm.mock) {
         dom.healthPill.classList.add("is-warn");
         dom.healthText.textContent = "演示模式";
         dom.healthPill.title = "LLM_MOCK=1，当前不调用真实 DeepSeek，不用于实验数据";
@@ -780,8 +796,12 @@
   function setLoadingUi(loading) {
     state.loading = loading;
     if (dom.analyzeBtn) {
-      dom.analyzeBtn.disabled = loading;
-      dom.analyzeLabel.textContent = loading ? "诊断中…" : "开始诊断";
+      dom.analyzeBtn.disabled = loading || state.readOnly;
+      if (state.readOnly) {
+        dom.analyzeLabel.textContent = "只读演示";
+      } else {
+        dom.analyzeLabel.textContent = loading ? "诊断中…" : "开始诊断";
+      }
     }
     if (loading) {
       if (state.loadingTimer) clearInterval(state.loadingTimer);
@@ -794,6 +814,10 @@
   }
 
   async function runAnalysis() {
+    if (state.readOnly) {
+      showToast("当前为只读演示：线上代码执行与写入已关闭。", true);
+      return;
+    }
     if (state.loading) return;
     const code = dom.codeInput.value || "";
     if (!code.trim()) {

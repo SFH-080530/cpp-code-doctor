@@ -52,6 +52,14 @@ BLOCK_PATTERNS: list[tuple[str, str]] = [
 ]
 
 
+SENSITIVE_ENV_RE = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL)", re.IGNORECASE)
+
+
+def _sanitize_env(env: dict[str, str]) -> dict[str, str]:
+    """Do not pass application secrets to compiler/visitor-code subprocesses."""
+    return {k: v for k, v in env.items() if not SENSITIVE_ENV_RE.search(k)}
+
+
 def _decode(data: bytes) -> str:
     """Decode compiler/program output that may be UTF-8 or GBK on Windows."""
     for enc in ("utf-8", "gbk", "mbcs"):
@@ -371,7 +379,10 @@ def compile_and_test(
     # Some sandboxes point TMP/TEMP at an inaccessible platform directory; the
     # MSVC linker then fails with D8018 (cannot create response file).  Always
     # give compiler/linker subprocesses a writable project-local temp directory.
-    child_env = dict(tc["env"])
+    # Never expose the web service's API keys/tokens to the compiler or the
+    # visitor program's environment.  (Read-only mode in server.py is the
+    # primary public-deployment control; this is defence in depth.)
+    child_env = _sanitize_env(dict(tc["env"]))
     cltmp = TMP_ROOT / "cltmp"
     cltmp.mkdir(parents=True, exist_ok=True)
     for key in ("TMP", "TEMP", "TMPDIR"):

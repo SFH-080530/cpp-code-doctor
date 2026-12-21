@@ -17,6 +17,7 @@
   const toastTimer = { id: null };
   let runs = [];
   let loading = false;
+  let readOnly = false;
 
   const $ = (sel, el = document) => el.querySelector(sel);
 
@@ -211,6 +212,10 @@
       const save = el("button", "btn primary small", existing ? "更新评分" : "保存评分");
       save.type = "button";
       save.addEventListener("click", async () => {
+        if (readOnly) {
+          showToast("当前为只读演示：线上评分保存已关闭。", true);
+          return;
+        }
         const missing = DIMS.filter(([k]) => !ratings[k]);
         if (missing.length) {
           showToast("请先完成全部 5 个维度的评分：" + missing.map((m) => m[1]).join("、"), true);
@@ -245,6 +250,11 @@
       card.appendChild(foot);
       root.appendChild(card);
     });
+    if (readOnly) {
+      root.querySelectorAll(".review-card input, .review-card textarea, .review-card button").forEach((n) => {
+        n.disabled = true;
+      });
+    }
     updateProgress();
   }
 
@@ -257,13 +267,23 @@
       $("span:last-child", statusPill).textContent = "加载中…";
     }
     try {
+      let health = {};
+      try {
+        health = await api("/api/health");
+      } catch (err) {
+        health = {};
+      }
+      readOnly = !!health.read_only;
+      document.body.classList.toggle("is-readonly", readOnly);
+      const banner = document.getElementById("readonly-banner");
+      if (banner) banner.hidden = !readOnly;
       const data = await api("/api/runs?origin=experiment&variant=v2_full&full=1&limit=100");
       runs = data.runs || [];
       renderRuns();
       if (statusPill) {
         statusPill.classList.remove("is-warn", "is-down");
         statusPill.classList.add("is-ready");
-        $("span:last-child", statusPill).textContent = `人工评估 · ${runs.length} 条`;
+        $("span:last-child", statusPill).textContent = `人工评估 · ${runs.length} 条${readOnly ? " · 只读" : ""}`;
       }
     } catch (e) {
       if (root) {

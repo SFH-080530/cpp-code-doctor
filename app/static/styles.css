@@ -737,3 +737,35 @@ a:hover { color: var(--teal); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---- public read-only demo banner ---- */
+.readonly-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border: 1px solid #efd8a8;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #654a1d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.readonly-banner[hidden] { display: none !important; }
+.readonly-banner strong {
+  flex: 0 0 auto;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #2b1a05;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+body.is-readonly .review-card input,
+body.is-readonly .review-card textarea {
+  opacity: .72;
+  cursor: not-allowed;
+}
+body.is-readonly .review-card button { cursor: not-allowed; }

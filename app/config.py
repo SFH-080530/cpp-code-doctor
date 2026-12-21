@@ -77,6 +77,8 @@ LLM_TEMPERATURE = _env_float("LLM_TEMPERATURE", 0.2)
 LLM_MAX_TOKENS = _env_int("LLM_MAX_TOKENS", 3600)
 LLM_TIMEOUT = _env_float("LLM_TIMEOUT", 180)
 LLM_MOCK = _env_bool("LLM_MOCK", False)
+# Public read-only demo mode: disable code execution and all write endpoints.
+READ_ONLY_MODE = _env_bool("READ_ONLY_MODE", False)
 LLM_JSON_MODE = _env_bool("LLM_JSON_MODE", True)
 
 # ---- RAG / pipeline ------------------------------------------------------
